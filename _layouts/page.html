@@ -1,0 +1,19 @@
+---
+layout: default
+---
+{%- comment %}
+  One information page, from page.php and template-parts/content.php in
+  the WordPress theme. On the Home page the h1 stays for screen readers but
+  is hidden on screen, and the first paragraph is larger, as on the
+  WordPress front page.
+{%- endcomment %}
+{%- assign is_home = false %}
+{%- if page.url == "/" %}{% assign is_home = true %}{% endif %}
+<article class="page">
+	<header class="entry-header">
+		<h1 class="entry-title{% if is_home %} text-assistive{% endif %}">{{ page.title | escape }}</h1>
+	</header>
+	<div class="entry-content{% if is_home %} with-lead{% endif %}">
+{{ content }}
+	</div>
+</article>

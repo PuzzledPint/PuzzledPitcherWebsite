@@ -1,0 +1,35 @@
+// Color scheme and sizes. From the WordPress style.css, where these custom
+// properties sit on body and body.light. Here they sit on :root and
+// :root.light, because the light and dark switch puts the light class on
+// <html> (see docs/design.md, Light and Dark Switch).
+//
+// Breakpoints, from the WordPress theme:
+//   Large break: 1080px (for two-column content; avoid where possible)
+//   Menu break:  900px
+
+:root {
+  --foreground: #e8eaed;
+  --background: #222222;
+  --light-background: #444444;
+  --link-color: #8ab4f8;
+  --link-active-color: #A1C3F9;
+
+  // The header and footer bars use these in both schemes. :root.light does
+  // not change them.
+  --hf-background: #444444;
+  --hf-foreground: #e8eaed;
+
+  --content-width: 1176px;
+  --font-size-lg: 1.5rem;
+  --body-font: 'Mulish', sans-serif;
+  --title-font: 'Mulish', sans-serif;
+  --title-font-weight: 700;
+}
+
+:root.light {
+  --foreground: #222;
+  --background: white;
+  --light-background: #eee;
+  --link-color: #4C6388;
+  --link-active-color: #617EAE;
+}

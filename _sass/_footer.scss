@@ -1,0 +1,61 @@
+// Footer bar from the WordPress style.css (#colophon). The light and dark
+// switch styles go here too (see docs/design.md, Light and Dark Switch).
+
+#colophon {
+	border-top: 1px solid var(--hf-foreground);
+	background-color: var(--hf-background);
+	color: var(--hf-foreground);
+}
+
+#colophon a {
+	color: var(--hf-foreground);
+	text-decoration: none;
+}
+
+#colophon a:hover, #colophon a:focus {
+	text-decoration: underline dotted var(--hf-foreground) 1px;
+  text-underline-offset: 3px;	
+}
+
+// Light and dark switch button (new). It looks like the WordPress
+// "switch to light mode" link it replaces: footer text color, no
+// underline until hover or focus. It shows the sun icon in the dark scheme
+// and the moon icon in the light scheme.
+.mode-switch {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+	font: inherit;
+	line-height: inherit;
+	color: var(--hf-foreground);
+	cursor: pointer;
+
+	svg {
+		width: 1em;
+		height: 1em;
+		vertical-align: -0.125em;
+		margin-right: 0.25em;
+		fill: currentColor;
+	}
+
+	.icon-moon {
+		display: none;
+	}
+}
+
+.mode-switch:hover .mode-switch-label,
+.mode-switch:focus .mode-switch-label {
+	text-decoration: underline dotted var(--hf-foreground) 1px;
+	text-underline-offset: 3px;
+}
+
+:root.light .mode-switch {
+	.icon-sun {
+		display: none;
+	}
+
+	.icon-moon {
+		display: inline;
+	}
+}

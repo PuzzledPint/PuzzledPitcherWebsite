@@ -1,0 +1,9 @@
+# Header menu items, in order. See docs/design.md, Pages.
+- title: Home
+  url: /
+- title: FAQ
+  url: /faq/
+- title: About
+  url: /about/
+- title: Links
+  url: /links/

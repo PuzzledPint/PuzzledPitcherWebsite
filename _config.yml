@@ -1,0 +1,25 @@
+# Site settings. See docs/design.md, Repository Layout.
+title: Puzzled Pitcher
+url: https://puzzledpitcher.org
+
+# Serve about.md at /about/ instead of /about.html. The CloudFront Function
+# in infra/viewer-request.js maps /about/ to /about/index.html.
+permalink: pretty
+
+# Tooling and reference files that must not appear in the built site.
+exclude:
+  - docker/
+  - scripts/
+  - infra/
+  - docs/
+  - Makefile
+  - README.md
+  - LICENSE
+  - dot.env
+  - assets/fonts/README.md
+  - assets/logo/README.md
+
+# Write CSS source maps only for local preview (make serve), not for the
+# production build that make build and make deploy run.
+sass:
+  sourcemap: development

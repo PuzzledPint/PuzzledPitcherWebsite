@@ -1,0 +1,95 @@
+// Page layout from the WordPress style.css: the content column, the header
+// grid, page content spacing, and the screen-reader text utility.
+
+main {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: 2rem 1rem;
+}
+
+.content-width {
+	max-width: var(--content-width);
+	margin: 0 auto;
+	padding: 2rem 1rem;	
+}
+
+.h-grid {
+	display: grid;
+	grid-template: 1fr / auto 60px;
+	align-items: center;
+}
+
+@media screen and (min-width: 900px) {
+	.h-grid {
+		grid-template: 1fr / auto auto;
+	}
+}
+
+.post,
+.page {
+	margin: 0 0 1.5em;
+}
+
+.page-content,
+.entry-content,
+.entry-summary {
+	margin: 1.5em 0 0;
+}
+
+/* Accessibility
+--------------------------------------------- */
+
+/* Text meant only for screen readers. */
+.screen-reader-text {
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
+.screen-reader-text:focus {
+	background-color: #f1f1f1;
+	border-radius: 3px;
+	box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+	clip: auto !important;
+	clip-path: none;
+	color: #21759b;
+	display: block;
+	font-size: 0.875rem;
+	font-weight: 700;
+	height: auto;
+	left: 5px;
+	line-height: normal;
+	padding: 15px 23px 14px;
+	text-decoration: none;
+	top: 5px;
+	width: auto;
+	z-index: 100000;
+}
+
+/* Do not show the outline on the skip link target. */
+#primary[tabindex="-1"]:focus {
+	outline: 0;
+}
+
+// Front page: the h1 stays for screen readers but is hidden on screen
+// (.text-assistive), and the first paragraph is larger (.with-lead). From
+// the WordPress style.css and template-parts/content.php.
+.text-assistive {
+  -webkit-clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+  clip-path: polygon(0 0, 0 0, 0 0, 0 0);
+  box-sizing: border-box;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+}
+
+.entry-content.with-lead p:first-of-type {
+    font-size: 1.5rem;
+}

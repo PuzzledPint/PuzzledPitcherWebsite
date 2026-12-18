@@ -1,0 +1,47 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Apply a saved light choice before the first paint, so the page does
+  // not flash dark first. assets/js/mode.js runs the footer button and
+  // writes the cookie. See docs/design.md, Light and Dark Switch.
+  if (/(?:^|;\s*)color-scheme=light(?:;|$)/.test(document.cookie)) {
+    document.documentElement.classList.add("light");
+  }
+</script>
+{%- comment %} The Home page title is the site title alone. {%- endcomment %}
+{%- if page.title and page.url != "/" %}
+<title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+{%- else %}
+<title>{{ site.title | escape }}</title>
+{%- endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+{%- if page.description %}
+<meta name="description" content="{{ page.description | escape }}">
+{%- endif %}
+
+{%- comment %}
+  Preload the Light font, which body text uses, so the download starts
+  before the browser reads the CSS. crossorigin is required even on the
+  same domain, or the browser downloads the font twice.
+{%- endcomment %}
+<link rel="preload" href="{{ '/assets/fonts/mulish-latin-300-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="icon" href="{{ '/assets/logo/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/assets/logo/apple-touch-icon.png' | relative_url }}">
+
+{%- comment %} Link previews in chat apps and social sites. {%- endcomment %}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{%- comment %}
+  A page can set its own preview image with "image:" in its front matter.
+  Otherwise the preview shows the logo.
+{%- endcomment %}
+{%- assign og_image = page.image | default: '/assets/logo/puzzled-pitcher.png' %}
+<meta property="og:image" content="{{ og_image | absolute_url }}">
+{%- if page.description %}
+<meta property="og:description" content="{{ page.description | escape }}">
+{%- endif %}

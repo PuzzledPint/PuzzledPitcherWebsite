@@ -1,0 +1,26 @@
+{%- comment %}
+  Header bar, from header.php in the WordPress theme. The first menu item
+  is the close control of the mobile menu: _sass/_navigation.scss hides it
+  at 900px and wider, and assets/js/navigation.js closes the menu when
+  someone clicks it.
+{%- endcomment %}
+<header id="masthead" class="site-header">
+	<div class="content-width h-grid">
+		<div class="site-branding">
+			<a href="{{ '/' | relative_url }}" rel="home">
+				<img class="site-logo" src="{{ '/assets/logo/puzzled-pitcher.svg' | relative_url }}" width="80" height="80" alt="">
+			</a>
+			<p class="site-title"><a href="{{ '/' | relative_url }}" rel="home">{{ site.title | escape }}</a></p>
+		</div>
+
+		<nav id="site-navigation" class="main-navigation" aria-label="Main">
+			<button class="menu-toggle" aria-controls="primary-menu" aria-expanded="false" aria-label="Menu">{% include icons/bars.svg %}</button>
+			<ul id="primary-menu" class="menu">
+				<li class="menu-close"><a href="#" aria-label="Close menu">&times;</a></li>
+				{%- for item in site.data.navigation %}
+				<li><a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a></li>
+				{%- endfor %}
+			</ul>
+		</nav>
+	</div>
+</header>

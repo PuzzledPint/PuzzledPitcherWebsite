@@ -1,0 +1,60 @@
+// Header bar from the WordPress style.css (#masthead, #site-navigation,
+// and .custom-logo-link). The WordPress logo image held the site name, so
+// the WordPress theme has no styles for a visible site title. The rules
+// after "Site branding" are new: the Puzzled Pitcher logo has no words,
+// so the header shows the logo and the site title side by side.
+
+#masthead {
+	background-color: var(--hf-background);
+	border-bottom: 1px solid var(--hf-foreground);
+}
+
+#masthead p {
+	margin: 0;
+}
+
+#site-navigation {
+	justify-self: right;
+}
+
+/* Make sure logo link wraps around logo image. */
+.custom-logo-link {
+	display: inline-block;
+}
+
+// Site branding (new)
+.site-branding {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.site-logo {
+	display: block;
+	height: 80px;
+	width: auto;
+}
+
+.site-title {
+	font-family: var(--title-font);
+	font-weight: var(--title-font-weight);
+	font-size: 1.75rem;
+	line-height: 1.1;
+}
+
+.site-title a {
+	color: var(--hf-foreground);
+	text-decoration: none;
+}
+
+.site-title a:hover,
+.site-title a:focus {
+	text-decoration: underline dotted var(--hf-foreground) 1px;
+	text-underline-offset: 3px;
+}
+
+@media screen and (min-width: 900px) {
+	.site-title {
+		font-size: 2.25rem;
+	}
+}

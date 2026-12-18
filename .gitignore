@@ -1,0 +1,13 @@
+# Jekyll output and cache
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local deploy settings and the filled-in IAM policy. The committed
+# .example copies hold placeholders (see docs/design.md, Configuration Files).
+.env
+infra/deploy-policy.json
+
+# macOS folder metadata
+.DS_Store

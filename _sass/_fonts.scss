@@ -1,0 +1,32 @@
+// Self-hosted Mulish Light and Bold (see docs/design.md, Fonts, and
+// assets/fonts/README.md). The WordPress site loads only Mulish Light from
+// Google Fonts, so browsers draw a fake bold for headings. This site serves
+// the real Bold file.
+
+@font-face {
+	font-family: "Mulish";
+	src: url("/assets/fonts/mulish-latin-300-normal.woff2") format("woff2");
+	font-weight: 300;
+	font-style: normal;
+	font-display: swap; // show fallback text at once, then swap in Mulish
+}
+
+@font-face {
+	font-family: "Mulish";
+	src: url("/assets/fonts/mulish-latin-700-normal.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+body {
+	font-weight: 300;
+}
+
+// Normalize sets b and strong to "bolder". Relative to 300, "bolder" is
+// 400, and the browser shows 400 as Light because no 400 file exists. Set
+// 700 so that bold text uses the Bold file.
+b,
+strong {
+	font-weight: 700;
+}

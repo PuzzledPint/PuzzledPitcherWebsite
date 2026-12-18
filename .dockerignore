@@ -1,0 +1,10 @@
+# Keep the build context small and free of secrets. The Dockerfile needs
+# only Gemfile, Gemfile.lock, docker/, and scripts/.
+.git/
+_site/
+.jekyll-cache/
+.sass-cache/
+.env
+infra/deploy-policy.json
+docs/
+.DS_Store

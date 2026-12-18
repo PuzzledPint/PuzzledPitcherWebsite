@@ -1,0 +1,93 @@
+// Header menu and the mobile menu from the WordPress style.css (lines
+// 742-854). Left out: the submenu (ul ul) rules and the post navigation
+// rules, because this site has 2 pages and no submenus.
+//
+// The first menu item is the close control of the mobile menu. It is
+// hidden at 900px and wider, and _includes/header.html must render it
+// first (see docs/design.md, Template Map).
+
+/* Navigation
+--------------------------------------------- */
+.main-navigation {
+	display: block;
+}
+
+.main-navigation ul {
+	display: none;
+	list-style: none;
+	margin: 0;
+	padding-left: 0;
+}
+
+
+.main-navigation li {
+	position: relative;
+}
+
+#primary-menu li:first-of-type {
+	font-size: 2.75rem;
+	display: none;
+}
+
+.main-navigation a {
+	display: block;
+	text-decoration: none;
+	margin: 0 0 0 2rem;
+	color: var(--hf-foreground);
+}
+.main-navigation a:hover, .main-navigation a:focus {
+	text-decoration: underline dotted var(--hf-foreground) 1px;
+  text-underline-offset: 3px;
+}
+
+
+/* Small menu. */
+.menu-toggle {
+	display: block;
+	color: var(--hf-foreground);
+	background-color: transparent;
+	border: 1px solid var(--hf-foreground);
+	font-size: 1.75rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.main-navigation.toggled ul {
+	display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(68, 68, 68, .93);
+  z-index: 999;
+  text-align: right;
+  font-size: 1.75rem;
+  padding: 2rem 0;
+}
+
+.main-navigation.toggled #primary-menu li:first-of-type {
+	display: block;
+}
+
+.main-navigation.toggled #primary-menu li:first-of-type a:hover {
+	text-decoration: none;
+}
+
+
+.main-navigation.toggled a {
+	margin: 0 0 0.5rem 0;
+	padding: 0.5rem 1rem;
+}
+
+
+@media screen and (min-width: 900px) {
+
+	.menu-toggle {
+		display: none;
+	}
+
+	.main-navigation ul {
+		display: flex;
+		justify-content: flex-end;
+	}
+}

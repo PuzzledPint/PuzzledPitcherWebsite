@@ -1,0 +1,14 @@
+{%- comment %}
+  Footer bar with the light and dark switch (see docs/design.md, Light and
+  Dark Switch). The button starts hidden, and assets/js/mode.js shows it,
+  so a visitor with JavaScript turned off does not see a button that does
+  nothing.
+{%- endcomment %}
+<footer id="colophon" class="site-footer">
+	<div class="content-width">
+		<button type="button" id="mode-switch" class="mode-switch" hidden>
+			{% include icons/sun.svg %}{% include icons/moon.svg %}
+			<span class="mode-switch-label">switch to light mode</span>
+		</button>
+	</div>
+</footer>
